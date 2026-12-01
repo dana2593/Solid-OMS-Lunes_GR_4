@@ -20,11 +20,11 @@ comportamiento funcional.
 
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
-| SRP       |                        |                       |                    |
-| OCP       |                        |                       |                    |
-| LSP       |                        |                       |                    |
-| ISP       |                        |                       |                    |
-| DIP       |                        |                       |                    |
+| SRP | OrderService mezclaba tres responsabilidades:<br> procesar el pedido<br> generar la factura<br> enviar la confirmación<br>Tenía varias razones para cambiar. | InvoiceGenerator genera la factura<br> OrderNotifier envía la confirmación<br> OrderService solo coordina y delega |  El formato de la factura cambia sin tocar OrderService <br> El mensaje de confirmación cambia sin tocar OrderService <br> Mayor cohesión y pruebas más simples |
+| OCP |  |  |  |
+| LSP |  |  |  |
+| ISP |  |  |  |
+| DIP |  |  |  |
 
 ## 4. Verificación funcional
 
@@ -50,3 +50,4 @@ Consultar el archivo GUIA_EJECUCION.md.
 
 Si la refactorización requiere cambios en los comandos de
 compilación o ejecución, actualizar dicho archivo.
+

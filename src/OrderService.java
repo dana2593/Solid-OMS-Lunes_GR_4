@@ -3,7 +3,8 @@ public class OrderService {
     private final DiscountCalculator discounts = new DiscountCalculator();
     private final NotificationService notifications = new EmailNotification();
     private final InvoiceGenerator invoices = new InvoiceGenerator();
-
+    private final SendNotification notification = new SendNotification();
+ 
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);
         long collected;
@@ -13,13 +14,15 @@ public class OrderService {
             collected = payment.pay(amount);
         }
         repository.save(order);
-        invoices.generateInvoice(order, amount, collected);
-        sendNotification(order);
+        System.out.println(
+            invoices.generateInvoice(order, amount, collected)
+        );
+        System.out.println(
+            notification.sendNotification(order)
+        );      
         return collected;
     }
-   
-    public void sendNotification(Order order) {
-        notifications.sendEmail("Order confirmed: " + order.getId());
-    }
     public Order findOrder(String id) { return repository.find(id); }
+ 
 }
+ 

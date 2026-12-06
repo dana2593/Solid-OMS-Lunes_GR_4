@@ -1,10 +1,14 @@
 public class OrderService {
     private final MemoryOrderRepository repository = new MemoryOrderRepository();
-    private final DiscountCalculator discounts = new DiscountCalculator();
+    private final DiscountCalculator discounts;
     private final NotificationService notifications = new EmailNotification();
     private final InvoiceGenerator invoices = new InvoiceGenerator();
     private final SendNotification notification = new SendNotification();
- 
+    
+    public OrderService(DiscountCalculator discounts) {
+        this.discounts = discounts;
+    }
+
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);
         long collected;

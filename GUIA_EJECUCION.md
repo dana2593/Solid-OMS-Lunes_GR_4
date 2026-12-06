@@ -102,6 +102,21 @@ Passed: 8
 
 También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
 
+### 4.1. Escenarios adicionales por principio
+
+Después de compilar la aplicación, compila todas las pruebas:
+
+```sh
+javac -cp out -d out -sourcepath src test/*.java
+```
+
+| Clase | Principio | Comando | Resultado esperado |
+|---|---|---|---|
+| `OpenClosedTest` | OCP | `java -cp out OpenClosedTest` | `Passed: 7` |
+| `LiskovSubstitutionTest` | LSP | `java -cp out LiskovSubstitutionTest` | `Passed: 10` |
+
+`LiskovSubstitutionTest` verifica que `CreditCardPayment`, `DeferredPayment` y una modalidad nueva cumplen el contrato de `Payment` (0 ≤ cobrado ≤ monto) y que `OrderService` las procesa sin distinguir el tipo concreto.
+
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
 ## 5. Configuración inicial de Git y GitHub

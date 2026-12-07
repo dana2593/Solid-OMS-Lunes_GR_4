@@ -20,7 +20,7 @@ public class LiskovSubstitutionTest {
         check("Immediate payment collects full amount", new CreditCardPayment().pay(9500) == 9500);
         check("Deferred payment collects nothing now", new DeferredPayment().pay(18000) == 0);
 
-        OrderService service = new OrderService(new DiscountCalculator());
+        OrderService service = new OrderService(new DiscountCalculator(), new MemoryOrderRepository());
         check("Service with immediate payment", service.processOrder(new Order("L1", 10000, "REGULAR"), new CreditCardPayment()) == 9500);
         check("Service with deferred payment", service.processOrder(new Order("L2", 20000, "PREMIUM"), new DeferredPayment()) == 0);
 

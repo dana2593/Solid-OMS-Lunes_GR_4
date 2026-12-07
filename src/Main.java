@@ -6,7 +6,7 @@ public class Main {
             "VIP", new VIPDiscount()
         );
         OrderService service =
-            new OrderService(calculator);
+            new OrderService(calculator, new MemoryOrderRepository());
         service.processOrder(
             new Order("A01", 10000, "REGULAR"),
             new CreditCardPayment()
@@ -19,5 +19,6 @@ public class Main {
             new Order("A03", 30000, "VIP"),
             new CreditCardPayment()
         );
+        
     }
 }

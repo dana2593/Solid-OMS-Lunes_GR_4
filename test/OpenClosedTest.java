@@ -11,7 +11,7 @@ public class OpenClosedTest {
         calculator.registerPolicy("VIP", new VIPDiscount());
         Order vip = new Order("T4", 30000, "VIP");
         check("VIP discount", calculator.finalAmount(vip) == 24000);
-        OrderService service = new OrderService(calculator);
+        OrderService service = new OrderService(calculator, new MemoryOrderRepository());
         check("VIP immediate payment", service.processOrder(vip, new CreditCardPayment()) == 24000);
         check("Stored VIP order", service.findOrder("T4") == vip);
         check("Regular discount after extension", calculator.finalAmount(new Order("T5", 10000, "REGULAR")) == 9500);
